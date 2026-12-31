@@ -149,10 +149,36 @@ class _SudokuScreenState extends State<SudokuScreen> {
     );
   }
 
+  void _showHint() {
+    final hint = _isAdvanced
+        ? 'Scan each 3×3 box for a number that already appears in two rows or columns — narrow down the only empty spot left!'
+        : 'Look at the row or column with the most filled numbers. Find which digit from 1 to 4 is missing!';
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Hint: $hint'),
+        backgroundColor: AppTheme.softPurple,
+        duration: const Duration(seconds: 4),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Sudoku Challenge')),
+      appBar: AppBar(
+        title: const Text('Sudoku Challenge'),
+        actions: [
+          TextButton.icon(
+            onPressed: _showHint,
+            icon: const Icon(Icons.lightbulb_outline_rounded, size: 20),
+            label: const Text(
+              'Hint',
+              style: TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),

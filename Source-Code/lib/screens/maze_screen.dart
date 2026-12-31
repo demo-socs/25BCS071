@@ -110,10 +110,35 @@ class _MazeScreenState extends State<MazeScreen> {
     }
   }
 
+  void _showHint() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Hint: Try tracing backwards from the finish flag (🏁) with your eyes to spot open paths around the walls!',
+        ),
+        backgroundColor: AppTheme.softPurple,
+        duration: Duration(seconds: 4),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Maze Adventure')),
+      appBar: AppBar(
+        title: const Text('Maze Adventure'),
+        actions: [
+          TextButton.icon(
+            onPressed: _showHint,
+            icon: const Icon(Icons.lightbulb_outline_rounded, size: 20),
+            label: const Text(
+              'Hint',
+              style: TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),

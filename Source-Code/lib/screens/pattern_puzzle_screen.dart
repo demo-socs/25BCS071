@@ -20,6 +20,7 @@ class _PatternPuzzleScreenState extends State<PatternPuzzleScreen> {
         options: ['7', '8', '9', '12'],
         correctIndex: 1,
         accentColor: AppTheme.primaryBlue,
+        hint: 'Check how much you add to get from one number to the next.',
       ),
       _PatternQuestion(
         category: 'Shapes',
@@ -28,6 +29,7 @@ class _PatternPuzzleScreenState extends State<PatternPuzzleScreen> {
         options: ['▲', '■', '◆', '●'],
         correctIndex: 3,
         accentColor: AppTheme.softPurple,
+        hint: 'Read the shapes out loud to spot the repeating pair.',
       ),
     ],
     DifficultyLevel.medium: [
@@ -38,6 +40,7 @@ class _PatternPuzzleScreenState extends State<PatternPuzzleScreen> {
         options: ['Yellow', 'Red', 'Green', 'Purple'],
         correctIndex: 2,
         accentColor: AppTheme.coralOrange,
+        hint: 'Look at the first three colors — notice how the group repeats.',
         colorMap: {
           'Red': Color(0xFFEF4444),
           'Blue': Color(0xFF3B82F6),
@@ -53,6 +56,7 @@ class _PatternPuzzleScreenState extends State<PatternPuzzleScreen> {
         options: ['12', '14', '15', '18'],
         correctIndex: 2,
         accentColor: AppTheme.mintGreen,
+        hint: 'Find the gap between 5 and 10, then apply the same jump.',
       ),
     ],
     DifficultyLevel.hard: [
@@ -63,6 +67,7 @@ class _PatternPuzzleScreenState extends State<PatternPuzzleScreen> {
         options: ['18', '20', '24', '36'],
         correctIndex: 2,
         accentColor: AppTheme.coralOrange,
+        hint: 'Multiply the number right before the ? by 2.',
       ),
       _PatternQuestion(
         category: 'Shapes',
@@ -71,6 +76,7 @@ class _PatternPuzzleScreenState extends State<PatternPuzzleScreen> {
         options: ['▲', '■', '◆', '●'],
         correctIndex: 1,
         accentColor: AppTheme.softPurple,
+        hint: 'Compare the first group of 3 shapes with the second group.',
       ),
     ],
   };
@@ -114,6 +120,17 @@ class _PatternPuzzleScreenState extends State<PatternPuzzleScreen> {
     });
   }
 
+  void _showHint() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Hint: ${_question.hint}'),
+        backgroundColor: AppTheme.softPurple,
+        duration: const Duration(seconds: 4),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final q = _question;
@@ -121,7 +138,19 @@ class _PatternPuzzleScreenState extends State<PatternPuzzleScreen> {
     final isCorrect = _selectedOption == q.correctIndex;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Pattern Puzzles')),
+      appBar: AppBar(
+        title: const Text('Pattern Puzzles'),
+        actions: [
+          TextButton.icon(
+            onPressed: _showHint,
+            icon: const Icon(Icons.lightbulb_outline_rounded, size: 20),
+            label: const Text(
+              'Hint',
+              style: TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -353,6 +382,7 @@ class _PatternQuestion {
     required this.options,
     required this.correctIndex,
     required this.accentColor,
+    required this.hint,
     this.colorMap,
   });
 
@@ -362,5 +392,6 @@ class _PatternQuestion {
   final List<String> options;
   final int correctIndex;
   final Color accentColor;
+  final String hint;
   final Map<String, Color>? colorMap;
 }
