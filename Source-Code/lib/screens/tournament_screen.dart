@@ -217,19 +217,21 @@ class _TournamentScreenState extends State<TournamentScreen> {
               listenable: scoreManager,
               builder: (context, _) {
                 final leaders = [
-                  _LeaderEntry('Maya R.', 320, '🥇'),
-                  _LeaderEntry('Leo K.', 260, '🥈'),
-                  _LeaderEntry('You', scoreManager.totalPoints, '⭐'),
-                  _LeaderEntry('Sam P.', 180, '🥉'),
+                  _LeaderEntry('Maya R.', 'Grade 6A', 320, '🥇'),
+                  _LeaderEntry('Leo K.', 'Grade 6A', 260, '🥈'),
+                  _LeaderEntry('Sam P.', 'Grade 6B', 180, '🥉'),
+                  _LeaderEntry('You', 'Grade 6A', scoreManager.totalPoints, '⭐'),
                 ]..sort((a, b) => b.points.compareTo(a.points));
 
                 return Column(
-                  children: leaders.map((entry) {
+                  children: List.generate(leaders.length, (index) {
+                    final rank = index + 1;
+                    final entry = leaders[index];
                     final isYou = entry.name == 'You';
                     return Container(
                       margin: const EdgeInsets.only(bottom: 8),
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
+                        horizontal: 14,
                         vertical: 12,
                       ),
                       decoration: BoxDecoration(
@@ -240,18 +242,54 @@ class _TournamentScreenState extends State<TournamentScreen> {
                       ),
                       child: Row(
                         children: [
-                          Text(entry.badge, style: const TextStyle(fontSize: 20)),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              entry.name,
-                              style: TextStyle(
-                                fontWeight: FontWeight.w800,
-                                fontSize: 15,
-                                color: isYou
-                                    ? AppTheme.primaryBlue
-                                    : AppTheme.textDark,
+                          Container(
+                            width: 34,
+                            height: 34,
+                            decoration: BoxDecoration(
+                              color: isYou
+                                  ? AppTheme.primaryBlue
+                                  : AppTheme.softBg,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Center(
+                              child: Text(
+                                '#$rank',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 13,
+                                  color: isYou
+                                      ? Colors.white
+                                      : AppTheme.textDark,
+                                ),
                               ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Text(entry.badge, style: const TextStyle(fontSize: 18)),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  entry.name,
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 15,
+                                    color: isYou
+                                        ? AppTheme.primaryBlue
+                                        : AppTheme.textDark,
+                                  ),
+                                ),
+                                Text(
+                                  entry.className,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppTheme.textMuted,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                           Text(
@@ -264,7 +302,7 @@ class _TournamentScreenState extends State<TournamentScreen> {
                         ],
                       ),
                     );
-                  }).toList(),
+                  }),
                 );
               },
             ),
@@ -294,9 +332,10 @@ class _ClassTournament {
 }
 
 class _LeaderEntry {
-  const _LeaderEntry(this.name, this.points, this.badge);
+  const _LeaderEntry(this.name, this.className, this.points, this.badge);
 
   final String name;
+  final String className;
   final int points;
   final String badge;
 }
