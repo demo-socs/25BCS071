@@ -105,7 +105,12 @@ class _PatternPuzzleScreenState extends State<PatternPuzzleScreen> {
       _selectedOption = index;
       if (index == _question.correctIndex) {
         _score += 10;
-        scoreManager.awardPoints(10, puzzleCompleted: true);
+        scoreManager.awardPoints(
+          10,
+          puzzleCompleted: true,
+          game: 'Pattern Puzzle',
+          difficulty: _level.label,
+        );
       }
     });
   }

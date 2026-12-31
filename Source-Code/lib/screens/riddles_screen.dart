@@ -86,7 +86,12 @@ class _RiddlesScreenState extends State<RiddlesScreen> {
       _selectedOption = index;
       if (index == _riddle.correctIndex) {
         _score += 10;
-        scoreManager.awardPoints(10, puzzleCompleted: true);
+        scoreManager.awardPoints(
+          10,
+          puzzleCompleted: true,
+          game: 'Fun Riddle',
+          difficulty: _level.label,
+        );
       }
     });
   }

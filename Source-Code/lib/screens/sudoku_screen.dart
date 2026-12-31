@@ -121,7 +121,12 @@ class _SudokuScreenState extends State<SudokuScreen> {
 
     final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
     if (isSolved) {
-      scoreManager.awardPoints(50, puzzleCompleted: true);
+      scoreManager.awardPoints(
+        50,
+        puzzleCompleted: true,
+        game: 'Sudoku',
+        difficulty: _level.label,
+      );
       messenger.showSnackBar(
         const SnackBar(
           content: Text('Amazing work! +50 XP! You solved the Sudoku! 🎉'),

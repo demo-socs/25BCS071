@@ -144,6 +144,112 @@ class DashboardScreen extends StatelessWidget {
             ),
             const SizedBox(height: 26),
 
+            // Learning Progress by Difficulty
+            const SectionHeader(title: 'Learning Progress'),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                _MetricCard(
+                  label: 'Easy Done',
+                  value: '${scoreManager.completedByDifficulty['Easy'] ?? 0}',
+                  icon: Icons.sentiment_satisfied_rounded,
+                  color: AppTheme.mintGreen,
+                ),
+                const SizedBox(width: 12),
+                _MetricCard(
+                  label: 'Medium Done',
+                  value: '${scoreManager.completedByDifficulty['Medium'] ?? 0}',
+                  icon: Icons.trending_up_rounded,
+                  color: AppTheme.sunnyYellow,
+                ),
+                const SizedBox(width: 12),
+                _MetricCard(
+                  label: 'Hard Done',
+                  value: '${scoreManager.completedByDifficulty['Hard'] ?? 0}',
+                  icon: Icons.local_fire_department_rounded,
+                  color: AppTheme.coralOrange,
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            if (scoreManager.history.isEmpty)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  'Complete a puzzle to see your recent scores and progress here!',
+                  style: textTheme.bodyMedium,
+                  textAlign: TextAlign.center,
+                ),
+              )
+            else
+              ...scoreManager.history.take(5).map(
+                    (entry) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 12,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    entry.game,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 15,
+                                      color: AppTheme.textDark,
+                                    ),
+                                  ),
+                                  Text(
+                                    'Level: ${entry.difficulty}',
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: AppTheme.textMuted,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 5,
+                              ),
+                              decoration: BoxDecoration(
+                                color:
+                                    AppTheme.mintGreen.withValues(alpha: 0.14),
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                '+${entry.points} XP',
+                                style: const TextStyle(
+                                  color: AppTheme.mintGreen,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+            const SizedBox(height: 24),
+
             // Achievements
             const SectionHeader(title: 'Achievements'),
             const SizedBox(height: 12),

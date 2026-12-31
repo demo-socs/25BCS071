@@ -101,7 +101,12 @@ class _MazeScreenState extends State<MazeScreen> {
     });
 
     if (_won) {
-      scoreManager.awardPoints(30, puzzleCompleted: true);
+      scoreManager.awardPoints(
+        30,
+        puzzleCompleted: true,
+        game: 'Maze Adventure',
+        difficulty: _level.label,
+      );
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('You reached the finish in $_moves moves! +30 XP! 🎉'),
