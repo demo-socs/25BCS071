@@ -8,6 +8,7 @@ class AppRoutes {
   static const String profile = '/profile';
   static const String dashboard = '/dashboard';
   static const String sudoku = '/sudoku';
+  static const String patterns = '/patterns';
   static const String login = '/login';
   static const String register = '/register';
 }

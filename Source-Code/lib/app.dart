@@ -6,6 +6,7 @@ import 'screens/dashboard_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/learn_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/pattern_puzzle_screen.dart';
 import 'screens/play_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/register_screen.dart';
@@ -38,6 +39,7 @@ class _ThinkChampionAppState extends State<ThinkChampionApp> {
       routes: {
         AppRoutes.dashboard: (_) => const DashboardScreen(),
         AppRoutes.sudoku: (_) => const SudokuScreen(),
+        AppRoutes.patterns: (_) => const PatternPuzzleScreen(),
         AppRoutes.login: (_) => const LoginScreen(),
         AppRoutes.register: (_) => const RegisterScreen(),
       },
