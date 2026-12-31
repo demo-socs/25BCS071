@@ -14,6 +14,7 @@ import 'screens/profile_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/riddles_screen.dart';
 import 'screens/sudoku_screen.dart';
+import 'screens/tournament_screen.dart';
 import 'theme/app_theme.dart';
 
 class ThinkChampionApp extends StatefulWidget {
@@ -46,6 +47,7 @@ class _ThinkChampionAppState extends State<ThinkChampionApp> {
         AppRoutes.riddles: (_) => const RiddlesScreen(),
         AppRoutes.maze: (_) => const MazeScreen(),
         AppRoutes.daily: (_) => const DailyPuzzleScreen(),
+        AppRoutes.tournament: (_) => const TournamentScreen(),
         AppRoutes.login: (_) => const LoginScreen(),
         AppRoutes.register: (_) => const RegisterScreen(),
       },
