@@ -1,0 +1,69 @@
+import 'package:flutter/material.dart';
+
+import 'core/app_constants.dart';
+import 'screens/home_screen.dart';
+import 'screens/learn_screen.dart';
+import 'screens/play_screen.dart';
+import 'screens/profile_screen.dart';
+import 'theme/app_theme.dart';
+
+class ThinkChampionApp extends StatefulWidget {
+  const ThinkChampionApp({super.key});
+
+  @override
+  State<ThinkChampionApp> createState() => _ThinkChampionAppState();
+}
+
+class _ThinkChampionAppState extends State<ThinkChampionApp> {
+  int _selectedIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final screens = <Widget>[
+      HomeScreen(onNavigate: (index) => setState(() => _selectedIndex = index)),
+      const LearnScreen(),
+      const PlayScreen(),
+      const ProfileScreen(),
+    ];
+
+    return MaterialApp(
+      title: AppConstants.appName,
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      home: Scaffold(
+        body: IndexedStack(index: _selectedIndex, children: screens),
+        bottomNavigationBar: ClipRRect(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          child: NavigationBar(
+            selectedIndex: _selectedIndex,
+            onDestinationSelected: (index) {
+              setState(() => _selectedIndex = index);
+            },
+            destinations: const [
+              NavigationDestination(
+                icon: Icon(Icons.home_outlined),
+                selectedIcon: Icon(Icons.home_rounded),
+                label: 'Home',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.menu_book_outlined),
+                selectedIcon: Icon(Icons.menu_book_rounded),
+                label: 'Learn',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.sports_esports_outlined),
+                selectedIcon: Icon(Icons.sports_esports_rounded),
+                label: 'Play',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.person_outline_rounded),
+                selectedIcon: Icon(Icons.person_rounded),
+                label: 'Profile',
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -2,8 +2,8 @@
 class AppRoutes {
   const AppRoutes._();
 
-  static const String dashboard = '/';
-  static const String calculator = '/calculator';
-  static const String history = '/history';
-  static const String guide = '/guide';
+  static const String home = '/';
+  static const String learn = '/learn';
+  static const String play = '/play';
+  static const String profile = '/profile';
 }
