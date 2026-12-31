@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../core/age_group.dart';
 import '../routes/app_routes.dart';
 import '../theme/app_theme.dart';
+import '../widgets/common/age_group_selector.dart';
 
 class PlayScreen extends StatelessWidget {
   const PlayScreen({super.key});
@@ -21,7 +23,31 @@ class PlayScreen extends StatelessWidget {
             'Pick a game, solve puzzles, and earn XP!',
             style: Theme.of(context).textTheme.bodyMedium,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
+          ValueListenableBuilder<AgeGroup>(
+            valueListenable: selectedAgeGroup,
+            builder: (context, group, _) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AgeGroupSelector(
+                    selected: group,
+                    onChanged: (next) => selectedAgeGroup.value = next,
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    'Recommended (${group.title}): ${group.instruction}',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: group.color,
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 18),
           _GameCard(
             title: 'Sudoku Challenge',
             description:

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../core/age_group.dart';
 import '../core/app_constants.dart';
 import '../theme/app_theme.dart';
+import '../widgets/common/age_group_selector.dart';
 import '../widgets/common/section_header.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -283,6 +285,43 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 26),
 
           // Puzzle Categories
+          SectionHeader(
+            title: 'Choose Your Age Group',
+          ),
+          const SizedBox(height: 10),
+          ValueListenableBuilder<AgeGroup>(
+            valueListenable: selectedAgeGroup,
+            builder: (context, group, _) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AgeGroupSelector(
+                    selected: group,
+                    onChanged: (next) => selectedAgeGroup.value = next,
+                  ),
+                  const SizedBox(height: 10),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: group.color.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: Text(
+                      '${group.title}: ${group.instruction}',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: group.color,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 22),
+
           SectionHeader(
             title: 'Puzzle Categories',
             actionLabel: 'View all',
