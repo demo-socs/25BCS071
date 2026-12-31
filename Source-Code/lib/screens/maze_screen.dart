@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/common/difficulty_selector.dart';
 
 class MazeScreen extends StatefulWidget {
   const MazeScreen({super.key});
@@ -11,17 +12,48 @@ class MazeScreen extends StatefulWidget {
 
 class _MazeScreenState extends State<MazeScreen> {
   // 0 = path, 1 = wall/obstacle, 2 = start, 3 = finish
-  static const List<List<int>> _grid = [
-    [2, 0, 1, 0, 0, 0],
-    [1, 0, 1, 0, 1, 0],
-    [0, 0, 0, 0, 1, 0],
-    [0, 1, 1, 0, 0, 0],
-    [0, 0, 1, 1, 1, 0],
-    [1, 0, 0, 0, 0, 3],
-  ];
+  static const Map<DifficultyLevel, List<List<int>>> _mazes = {
+    DifficultyLevel.easy: [
+      [2, 0, 0, 1, 0],
+      [1, 1, 0, 1, 0],
+      [0, 0, 0, 0, 0],
+      [0, 1, 1, 1, 0],
+      [0, 0, 0, 0, 3],
+    ],
+    DifficultyLevel.medium: [
+      [2, 0, 1, 0, 0, 0],
+      [1, 0, 1, 0, 1, 0],
+      [0, 0, 0, 0, 1, 0],
+      [0, 1, 1, 0, 0, 0],
+      [0, 0, 1, 1, 1, 0],
+      [1, 0, 0, 0, 0, 3],
+    ],
+    DifficultyLevel.hard: [
+      [2, 0, 1, 0, 0, 0, 0],
+      [1, 0, 1, 0, 1, 1, 0],
+      [0, 0, 0, 0, 1, 0, 0],
+      [0, 1, 1, 1, 1, 0, 1],
+      [0, 0, 0, 0, 0, 0, 1],
+      [1, 1, 0, 1, 1, 0, 0],
+      [0, 0, 0, 0, 1, 1, 3],
+    ],
+  };
 
-  static const int _rows = 6;
-  static const int _cols = 6;
+  DifficultyLevel _level = DifficultyLevel.easy;
+  List<List<int>> get _grid => _mazes[_level]!;
+  int get _rows => _grid.length;
+  int get _cols => _grid.first.length;
+
+  void _switchLevel(DifficultyLevel level) {
+    if (_level == level) return;
+    setState(() {
+      _level = level;
+      _playerRow = 0;
+      _playerCol = 0;
+      _moves = 0;
+      _won = false;
+    });
+  }
 
   int _playerRow = 0;
   int _playerCol = 0;
@@ -87,6 +119,11 @@ class _MazeScreenState extends State<MazeScreen> {
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
+              DifficultySelector(
+                selected: _level,
+                onChanged: _switchLevel,
+              ),
+              const SizedBox(height: 12),
               // Status bar
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -135,7 +172,7 @@ class _MazeScreenState extends State<MazeScreen> {
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: _rows * _cols,
                         gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
+                            SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: _cols,
                           crossAxisSpacing: 4,
                           mainAxisSpacing: 4,

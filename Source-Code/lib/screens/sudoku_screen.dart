@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/common/difficulty_selector.dart';
 
 class SudokuScreen extends StatefulWidget {
   const SudokuScreen({super.key});
@@ -10,7 +11,15 @@ class SudokuScreen extends StatefulWidget {
 }
 
 class _SudokuScreenState extends State<SudokuScreen> {
-  // 4x4 Beginner puzzle (0 = empty)
+  // 4x4 Easy puzzle (more clues)
+  static const List<List<int>> _puzzle4Easy = [
+    [1, 2, 0, 4],
+    [3, 4, 1, 0],
+    [0, 1, 4, 3],
+    [4, 0, 2, 1],
+  ];
+
+  // 4x4 Medium puzzle (fewer clues)
   static const List<List<int>> _puzzle4 = [
     [1, 0, 0, 4],
     [0, 4, 1, 0],
@@ -50,15 +59,25 @@ class _SudokuScreenState extends State<SudokuScreen> {
     [3, 4, 5, 2, 8, 6, 1, 7, 9],
   ];
 
-  bool _isAdvanced = false;
+  DifficultyLevel _level = DifficultyLevel.easy;
   late List<List<int>> _board;
   int? _selectedRow;
   int? _selectedCol;
   bool _checked = false;
 
+  bool get _isAdvanced => _level == DifficultyLevel.hard;
   int get _size => _isAdvanced ? 9 : 4;
   int get _boxSize => _isAdvanced ? 3 : 2;
-  List<List<int>> get _puzzle => _isAdvanced ? _puzzle9 : _puzzle4;
+  List<List<int>> get _puzzle {
+    switch (_level) {
+      case DifficultyLevel.easy:
+        return _puzzle4Easy;
+      case DifficultyLevel.medium:
+        return _puzzle4;
+      case DifficultyLevel.hard:
+        return _puzzle9;
+    }
+  }
   List<List<int>> get _solution => _isAdvanced ? _solution9 : _solution4;
 
   @override
@@ -74,10 +93,10 @@ class _SudokuScreenState extends State<SudokuScreen> {
     _checked = false;
   }
 
-  void _switchMode(bool advanced) {
-    if (_isAdvanced == advanced) return;
+  void _switchLevel(DifficultyLevel level) {
+    if (_level == level) return;
     setState(() {
-      _isAdvanced = advanced;
+      _level = level;
       _resetBoard();
     });
   }
@@ -139,27 +158,10 @@ class _SudokuScreenState extends State<SudokuScreen> {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              // Mode Toggle
-              Row(
-                children: [
-                  Expanded(
-                    child: _ModeButton(
-                      label: '4×4 Beginner',
-                      selected: !_isAdvanced,
-                      color: AppTheme.mintGreen,
-                      onTap: () => _switchMode(false),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _ModeButton(
-                      label: '9×9 Advanced',
-                      selected: _isAdvanced,
-                      color: AppTheme.softPurple,
-                      onTap: () => _switchMode(true),
-                    ),
-                  ),
-                ],
+              // Difficulty Selector (Easy: 4x4, Medium: 4x4 harder, Hard: 9x9)
+              DifficultySelector(
+                selected: _level,
+                onChanged: _switchLevel,
               ),
               const SizedBox(height: 18),
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/common/difficulty_selector.dart';
 
 class RiddlesScreen extends StatefulWidget {
   const RiddlesScreen({super.key});
@@ -10,39 +11,73 @@ class RiddlesScreen extends StatefulWidget {
 }
 
 class _RiddlesScreenState extends State<RiddlesScreen> {
-  static const List<_Riddle> _riddles = [
-    _Riddle(
-      question: 'I have keys that open no locks. I have space, but no room. What am I?',
-      options: ['A piano', 'A keyboard', 'A map', 'A book'],
-      correctIndex: 1,
-      hint: 'You probably use me to type on a computer!',
-    ),
-    _Riddle(
-      question: 'What has hands, but cannot clap?',
-      options: ['A clock', 'A glove', 'A robot', 'A statue'],
-      correctIndex: 0,
-      hint: 'It helps you tell the time.',
-    ),
-    _Riddle(
-      question: 'The more you take away from me, the bigger I get. What am I?',
-      options: ['A balloon', 'A hole', 'A puzzle', 'A shadow'],
-      correctIndex: 1,
-      hint: 'Think about digging in the ground.',
-    ),
-    _Riddle(
-      question: 'What goes up, but never comes down?',
-      options: ['A kite', 'Rain', 'Your age', 'A rocket'],
-      correctIndex: 2,
-      hint: 'It changes every birthday!',
-    ),
-  ];
+  static const Map<DifficultyLevel, List<_Riddle>> _bank = {
+    DifficultyLevel.easy: [
+      _Riddle(
+        question: 'What has hands, but cannot clap?',
+        options: ['A clock', 'A glove', 'A robot', 'A statue'],
+        correctIndex: 0,
+        hint: 'It helps you tell the time.',
+      ),
+      _Riddle(
+        question: 'What goes up, but never comes down?',
+        options: ['A kite', 'Rain', 'Your age', 'A rocket'],
+        correctIndex: 2,
+        hint: 'It changes every birthday!',
+      ),
+    ],
+    DifficultyLevel.medium: [
+      _Riddle(
+        question:
+            'I have keys that open no locks. I have space, but no room. What am I?',
+        options: ['A piano', 'A keyboard', 'A map', 'A book'],
+        correctIndex: 1,
+        hint: 'You probably use me to type on a computer!',
+      ),
+      _Riddle(
+        question:
+            'The more you take away from me, the bigger I get. What am I?',
+        options: ['A balloon', 'A hole', 'A puzzle', 'A shadow'],
+        correctIndex: 1,
+        hint: 'Think about digging in the ground.',
+      ),
+    ],
+    DifficultyLevel.hard: [
+      _Riddle(
+        question:
+            'I speak without a mouth and hear without ears. I come alive with wind. What am I?',
+        options: ['A whisper', 'An echo', 'A flute', 'A cloud'],
+        correctIndex: 1,
+        hint: 'You can hear it inside a big empty cave.',
+      ),
+      _Riddle(
+        question:
+            'I have cities, but no houses; mountains, but no trees; water, but no fish. What am I?',
+        options: ['A desert', 'A painting', 'A map', 'A dream'],
+        correctIndex: 2,
+        hint: 'Explorers use it to find their way.',
+      ),
+    ],
+  };
 
+  DifficultyLevel _level = DifficultyLevel.easy;
   int _currentIndex = 0;
   int? _selectedOption;
   int _score = 0;
   bool _showHint = false;
 
+  List<_Riddle> get _riddles => _bank[_level]!;
   _Riddle get _riddle => _riddles[_currentIndex];
+
+  void _switchLevel(DifficultyLevel level) {
+    if (_level == level) return;
+    setState(() {
+      _level = level;
+      _currentIndex = 0;
+      _selectedOption = null;
+      _showHint = false;
+    });
+  }
 
   void _selectOption(int index) {
     if (_selectedOption != null) return;
@@ -81,6 +116,11 @@ class _RiddlesScreenState extends State<RiddlesScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              DifficultySelector(
+                selected: _level,
+                onChanged: _switchLevel,
+              ),
+              const SizedBox(height: 14),
               // Progress & Score row
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

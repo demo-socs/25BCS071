@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/common/difficulty_selector.dart';
 
 class PatternPuzzleScreen extends StatefulWidget {
   const PatternPuzzleScreen({super.key});
@@ -10,57 +11,86 @@ class PatternPuzzleScreen extends StatefulWidget {
 }
 
 class _PatternPuzzleScreenState extends State<PatternPuzzleScreen> {
-  static const List<_PatternQuestion> _questions = [
-    // Number pattern
-    _PatternQuestion(
-      category: 'Numbers',
-      prompt: 'Find the missing number in the sequence:',
-      items: ['2', '4', '6', '?', '10'],
-      options: ['7', '8', '9', '12'],
-      correctIndex: 1,
-      accentColor: AppTheme.primaryBlue,
-    ),
-    // Shape pattern
-    _PatternQuestion(
-      category: 'Shapes',
-      prompt: 'Which shape comes next in the pattern?',
-      items: ['●', '■', '▲', '●', '?'],
-      options: ['▲', '■', '◆', '●'],
-      correctIndex: 1,
-      accentColor: AppTheme.softPurple,
-    ),
-    // Color pattern
-    _PatternQuestion(
-      category: 'Colors',
-      prompt: 'Pick the missing color to complete the pattern:',
-      items: ['Red', 'Blue', 'Green', 'Red', 'Blue', '?'],
-      options: ['Yellow', 'Red', 'Green', 'Purple'],
-      correctIndex: 2,
-      accentColor: AppTheme.coralOrange,
-      colorMap: {
-        'Red': Color(0xFFEF4444),
-        'Blue': Color(0xFF3B82F6),
-        'Green': Color(0xFF10B981),
-        'Yellow': Color(0xFFFBBF24),
-        'Purple': Color(0xFF8B5CF6),
-      },
-    ),
-    // Number pattern 2
-    _PatternQuestion(
-      category: 'Numbers',
-      prompt: 'What number completes the skip-counting pattern?',
-      items: ['5', '10', '?', '20', '25'],
-      options: ['12', '14', '15', '18'],
-      correctIndex: 2,
-      accentColor: AppTheme.mintGreen,
-    ),
-  ];
+  static const Map<DifficultyLevel, List<_PatternQuestion>> _bank = {
+    DifficultyLevel.easy: [
+      _PatternQuestion(
+        category: 'Numbers',
+        prompt: 'Find the missing number in the sequence:',
+        items: ['2', '4', '6', '?', '10'],
+        options: ['7', '8', '9', '12'],
+        correctIndex: 1,
+        accentColor: AppTheme.primaryBlue,
+      ),
+      _PatternQuestion(
+        category: 'Shapes',
+        prompt: 'Which shape comes next in the pattern?',
+        items: ['●', '■', '●', '■', '?'],
+        options: ['▲', '■', '◆', '●'],
+        correctIndex: 3,
+        accentColor: AppTheme.softPurple,
+      ),
+    ],
+    DifficultyLevel.medium: [
+      _PatternQuestion(
+        category: 'Colors',
+        prompt: 'Pick the missing color to complete the pattern:',
+        items: ['Red', 'Blue', 'Green', 'Red', 'Blue', '?'],
+        options: ['Yellow', 'Red', 'Green', 'Purple'],
+        correctIndex: 2,
+        accentColor: AppTheme.coralOrange,
+        colorMap: {
+          'Red': Color(0xFFEF4444),
+          'Blue': Color(0xFF3B82F6),
+          'Green': Color(0xFF10B981),
+          'Yellow': Color(0xFFFBBF24),
+          'Purple': Color(0xFF8B5CF6),
+        },
+      ),
+      _PatternQuestion(
+        category: 'Numbers',
+        prompt: 'What number completes the skip-counting pattern?',
+        items: ['5', '10', '?', '20', '25'],
+        options: ['12', '14', '15', '18'],
+        correctIndex: 2,
+        accentColor: AppTheme.mintGreen,
+      ),
+    ],
+    DifficultyLevel.hard: [
+      _PatternQuestion(
+        category: 'Numbers',
+        prompt: 'Each number doubles! Find the missing number:',
+        items: ['3', '6', '12', '?', '48'],
+        options: ['18', '20', '24', '36'],
+        correctIndex: 2,
+        accentColor: AppTheme.coralOrange,
+      ),
+      _PatternQuestion(
+        category: 'Shapes',
+        prompt: 'Spot the 3-shape repeating cycle:',
+        items: ['●', '■', '▲', '●', '?', '▲'],
+        options: ['▲', '■', '◆', '●'],
+        correctIndex: 1,
+        accentColor: AppTheme.softPurple,
+      ),
+    ],
+  };
 
+  DifficultyLevel _level = DifficultyLevel.easy;
   int _currentIndex = 0;
   int? _selectedOption;
   int _score = 0;
 
+  List<_PatternQuestion> get _questions => _bank[_level]!;
   _PatternQuestion get _question => _questions[_currentIndex];
+
+  void _switchLevel(DifficultyLevel level) {
+    if (_level == level) return;
+    setState(() {
+      _level = level;
+      _currentIndex = 0;
+      _selectedOption = null;
+    });
+  }
 
   void _selectOption(int index) {
     if (_selectedOption != null) return;
@@ -98,6 +128,11 @@ class _PatternPuzzleScreenState extends State<PatternPuzzleScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              DifficultySelector(
+                selected: _level,
+                onChanged: _switchLevel,
+              ),
+              const SizedBox(height: 14),
               // Progress & Score row
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
