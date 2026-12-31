@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'core/app_constants.dart';
+import 'routes/app_routes.dart';
 import 'screens/home_screen.dart';
 import 'screens/learn_screen.dart';
+import 'screens/login_screen.dart';
 import 'screens/play_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/register_screen.dart';
 import 'theme/app_theme.dart';
 
 class ThinkChampionApp extends StatefulWidget {
@@ -30,6 +33,10 @@ class _ThinkChampionAppState extends State<ThinkChampionApp> {
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      routes: {
+        AppRoutes.login: (_) => const LoginScreen(),
+        AppRoutes.register: (_) => const RegisterScreen(),
+      },
       home: Scaffold(
         body: IndexedStack(index: _selectedIndex, children: screens),
         bottomNavigationBar: ClipRRect(
