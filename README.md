@@ -1,114 +1,78 @@
 # ThinkChampion
 
-> **Platform:** Flutter (Mobile, Tablet & Web)  
-> **Age Groups:** 8–10 (Junior Explorers), 11–13 (Smart Thinkers), 14–15 (Master Challengers)  
+> **Name of the App:** ThinkChampion  
+> **Platform:** Flutter (Android, Tablet, Web & Desktop)  
 > **Repository:** https://github.com/demo-socs/25BCS071.git  
-> **Status:** Production Ready (`v1.0.0`)
+> **Version:** `v1.0.0`
 
 ---
 
-## Description
+## Name of the App
 
-ThinkChampion is a colorful, modern, and child-friendly learning and puzzle app designed for students aged 8–15. It combines fun brain games with instant feedback, strategy hints, age-appropriate difficulty scaling, XP rewards, unlockable badges, daily challenges, and class-based tournaments.
-
----
-
-## Key Features
-
-- **Home & Navigation:** ThinkChampion logo, welcome banner, Start Playing button, puzzle categories, age-group selector (`8–10`, `11–13`, `14–15`), and responsive navigation (`NavigationBar` on mobile, `NavigationRail` on tablet/desktop).
-- **Student Authentication:** Registration and Login pages with form validation (`name`, `username`, `password`) and password visibility toggle.
-- **Four Interactive Puzzle Games:**
-  - **Sudoku Challenge:** `4×4` Easy/Medium and `9×9` Hard modes with automatic checking, strategy hints, and XP rewards.
-  - **Pattern Puzzles:** Number, shape, and color sequences across Easy, Medium, and Hard levels.
-  - **Fun Riddles:** Age-appropriate multiple-choice riddles with optional hints and instant guidance.
-  - **Maze Adventure:** `5×5`, `6×6`, and `7×7` obstacle mazes with move counter and finish detection.
-- **Hints & Auto-Check:** Every puzzle includes a strategy hint button that guides thinking without immediately revealing the answer.
-- **Scoring & Progress Tracking:** Shared `ScoreManager` awards XP, tracks completed puzzles by difficulty (`Easy`, `Medium`, `Hard`), and updates the Student Dashboard live.
-- **Achievement Badges:** Unlockable **Puzzle Starter**, **Logic Master**, **Sudoku Star**, and **Maze Explorer** badges.
-- **Daily Puzzle:** One rotating challenge per day with `+50 XP` bonus points.
-- **Class Tournaments & Leaderboard:** Friendly class-based competitions with live student rankings (position, name, class, XP).
-- **Teacher Dashboard:** View active student participation, puzzles completed, average score, and class performance bars.
-- **Database Service:** `DatabaseService` and SQL schema (`students`, `puzzle_progress`, `achievements`, `tournament_results`) ready for `sqflite`, Firebase, or Supabase.
+**ThinkChampion** — A colorful, modern, and child-friendly learning and puzzle app designed for students aged **8–15** to build logic, math, memory, and problem-solving skills through play.
 
 ---
 
-## Project Structure
+## Parameters
 
-```text
-Source-Code/
-├── assets/
-│   ├── fonts/
-│   ├── icons/
-│   └── images/
-├── lib/
-│   ├── core/
-│   │   ├── age_group.dart
-│   │   ├── app_constants.dart
-│   │   └── score_manager.dart
-│   ├── routes/
-│   │   └── app_routes.dart
-│   ├── screens/
-│   │   ├── daily_puzzle_screen.dart
-│   │   ├── dashboard_screen.dart
-│   │   ├── home_screen.dart
-│   │   ├── learn_screen.dart
-│   │   ├── login_screen.dart
-│   │   ├── maze_screen.dart
-│   │   ├── pattern_puzzle_screen.dart
-│   │   ├── play_screen.dart
-│   │   ├── profile_screen.dart
-│   │   ├── register_screen.dart
-│   │   ├── riddles_screen.dart
-│   │   ├── sudoku_screen.dart
-│   │   ├── teacher_dashboard_screen.dart
-│   │   └── tournament_screen.dart
-│   ├── services/
-│   │   └── database_service.dart
-│   ├── theme/
-│   │   └── app_theme.dart
-│   ├── widgets/
-│   │   ├── cards/feature_card.dart
-│   │   └── common/
-│   │       ├── age_group_selector.dart
-│   │       ├── difficulty_selector.dart
-│   │       └── section_header.dart
-│   ├── app.dart
-│   └── main.dart
-└── pubspec.yaml
-```
+| Parameter | Details |
+|---|---|
+| **Target Audience** | Students aged 8–15 (`8–10 Junior Explorers`, `11–13 Smart Thinkers`, `14–15 Master Challengers`) |
+| **Difficulty Levels** | Easy, Medium, Hard (complexity scales dynamically per game) |
+| **Core Games** | Sudoku (`4×4` & `9×9`), Pattern Puzzles (Numbers, Shapes, Colors), Fun Riddles, Maze Adventure |
+| **Scoring System** | XP rewards (`+5` Sudoku cell, `+50` Sudoku solved, `+10` Pattern/Riddle, `+30` Maze, `+50` Daily Bonus) |
+| **Achievements** | Puzzle Starter, Logic Master, Sudoku Star, Maze Explorer |
+| **Responsiveness** | Mobile (`NavigationBar`), Tablet & Desktop (`NavigationRail`, max width `960px`) |
+| **Version Control** | Git & GitHub (`https://github.com/demo-socs/25BCS071.git`) |
 
 ---
 
-## Deployment Instructions
+## Sequence of Coding
 
-### 1. Clone & Install Dependencies
-```bash
-git clone https://github.com/demo-socs/25BCS071.git
-cd 25BCS071/Source-Code
-flutter pub get
-```
+1. **Project Structure Setup** — Organized `Source-Code/lib/` (`core`, `routes`, `screens`, `services`, `theme`, `widgets`) and `assets/` folders.
+2. **UI Theme & Reusable Components** — Created child-friendly color palette (`AppTheme`), rounded `FeatureCard`, and `SectionHeader`.
+3. **Home Page & Navigation** — Built ThinkChampion logo, welcome banner, Start Playing CTA, puzzle categories, and menu sheet.
+4. **Student Authentication** — Added Login and Registration screens with form validation (`name`, `username`, `password`).
+5. **Student Dashboard** — Displayed student name, XP points, completed puzzles, current level, achievements, and available games.
+6. **Sudoku Challenge** — Implemented interactive `4×4` beginner and `9×9` advanced Sudoku with number pad and answer checking.
+7. **Pattern Recognition Puzzles** — Added number, shape, and color sequences with missing-element selection.
+8. **Fun Riddles** — Built age-appropriate multiple-choice riddles with optional hints and instant feedback.
+9. **Maze Adventure** — Created obstacle maze navigation from Start (`S`) to Finish (`🏁`) with move counter.
+10. **Game Cards Display** — Organized Sudoku, Pattern, Riddles, and Maze as separate colorful cards with descriptions and Play buttons.
+11. **Difficulty Levels & Age Groups** — Added `DifficultySelector` (`Easy`, `Medium`, `Hard`) and `AgeGroupSelector` (`8–10`, `11–13`, `14–15`).
+12. **Hints & Automatic Checking** — Added strategy hints to every puzzle and instant encouraging feedback / helpful guidance.
+13. **Scoring, Progress & Badges** — Built `ScoreManager` for live XP, difficulty breakdown, recent activity history, and unlockable badges.
+14. **Daily Puzzle** — Added rotating daily challenge with `+50 XP` bonus points.
+15. **Class Tournaments & Rankings** — Created friendly class competitions and live sorted student leaderboard.
+16. **Teacher Dashboard** — Added class overview, performance bars, and student participation list.
+17. **Database Service** — Added `DatabaseService` and SQL schema for accounts, progress, achievements, and tournament results.
+18. **Responsive Layout & Android Platform** — Updated `app.dart` for mobile/tablet/desktop responsiveness and regenerated Android platform files.
 
-### 2. Verify Code Quality
-```bash
-flutter analyze
-flutter test
-```
+---
 
-### 3. Build for Production
+## Technical Aspects
 
-#### Android APK
-```bash
-flutter build apk --release
-```
-Output: `Source-Code/build/app/outputs/flutter-apk/app-release.apk`
+- **Framework & Language:** Flutter `3.50.4` & Dart `3.14.4`
+- **Design System:** Material 3 (`useMaterial3: true`), rounded cards, high-contrast child-friendly colors
+- **State Management:** `ValueNotifier` (`selectedAgeGroup`) and `ChangeNotifier` (`scoreManager`) with `ListenableBuilder`
+- **Routing:** Named routes centralized in `lib/routes/app_routes.dart`
+- **Data Layer:** `DatabaseService` with ready-to-migrate SQL schema (`students`, `puzzle_progress`, `achievements`, `tournament_results`)
+- **Responsive Shell:** `LayoutBuilder` switching between `NavigationBar` (`< 700px`) and `NavigationRail` (`>= 700px`)
+- **Platform Support:** Android (`android/` generated), Web, and Desktop
 
-#### Web (Static Hosting: Firebase / Netlify / Vercel / GitHub Pages)
-```bash
-flutter build web --release
-```
-Deploy the generated `Source-Code/build/web/` folder.
+---
 
-#### Desktop (Windows / macOS / Linux)
-```bash
-flutter build windows --release
-```
+## End User Aspects
+
+- **Simple & Engaging UX:** Bright colors, rounded buttons, clear fonts, and emoji cues make navigation easy for kids aged 8–15.
+- **Supportive Learning:** Hints explain solving strategies without immediately revealing answers; wrong answers offer gentle guidance instead of harsh errors.
+- **Motivation & Gamification:** XP points, levels, streaks, daily bonuses, unlockable badges, and friendly class tournaments encourage consistent practice.
+- **Teacher Visibility:** Teachers can quickly check participation, completed puzzles, and class performance across all four games.
+
+---
+
+## Outcomes
+
+- Delivered a complete, multi-screen **ThinkChampion** Flutter application with **4 interactive puzzle games**, **authentication**, **student & teacher dashboards**, **daily challenges**, **class tournaments**, **badges**, and **live progress tracking**.
+- Established a clean, modular codebase ready for Android APK, Web, and Desktop builds.
+- Maintained a full, step-by-step Git commit history on GitHub: https://github.com/demo-socs/25BCS071.git
