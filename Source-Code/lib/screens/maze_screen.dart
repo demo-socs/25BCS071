@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/score_manager.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/difficulty_selector.dart';
 
@@ -100,9 +101,10 @@ class _MazeScreenState extends State<MazeScreen> {
     });
 
     if (_won) {
+      scoreManager.awardPoints(30, puzzleCompleted: true);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('You reached the finish in $_moves moves! 🎉'),
+          content: Text('You reached the finish in $_moves moves! +30 XP! 🎉'),
           backgroundColor: AppTheme.mintGreen,
           behavior: SnackBarBehavior.floating,
         ),

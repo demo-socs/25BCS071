@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/score_manager.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/difficulty_selector.dart';
 
@@ -85,6 +86,7 @@ class _RiddlesScreenState extends State<RiddlesScreen> {
       _selectedOption = index;
       if (index == _riddle.correctIndex) {
         _score += 10;
+        scoreManager.awardPoints(10, puzzleCompleted: true);
       }
     });
   }

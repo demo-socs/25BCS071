@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/score_manager.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/difficulty_selector.dart';
 
@@ -120,17 +121,19 @@ class _SudokuScreenState extends State<SudokuScreen> {
 
     final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
     if (isSolved) {
+      scoreManager.awardPoints(50, puzzleCompleted: true);
       messenger.showSnackBar(
         const SnackBar(
-          content: Text('Amazing work! You solved the entire Sudoku! 🎉'),
+          content: Text('Amazing work! +50 XP! You solved the Sudoku! 🎉'),
           backgroundColor: AppTheme.mintGreen,
           behavior: SnackBarBehavior.floating,
         ),
       );
     } else if (value == _solution[r][c]) {
+      scoreManager.awardPoints(5);
       messenger.showSnackBar(
         const SnackBar(
-          content: Text('Great choice! That number fits perfectly! ⭐'),
+          content: Text('Great choice! +5 XP! That number fits perfectly! ⭐'),
           backgroundColor: AppTheme.mintGreen,
           duration: Duration(milliseconds: 1100),
           behavior: SnackBarBehavior.floating,

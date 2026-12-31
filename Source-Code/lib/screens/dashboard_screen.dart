@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/score_manager.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cards/feature_card.dart';
 import '../widgets/common/section_header.dart';
@@ -8,23 +9,23 @@ class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
     super.key,
     this.studentName = 'Alex the Explorer',
-    this.totalPoints = 420,
-    this.completedPuzzles = 18,
-    this.currentLevel = 4,
-    this.levelProgress = 0.65,
   });
 
   final String studentName;
-  final int totalPoints;
-  final int completedPuzzles;
-  final int currentLevel;
-  final double levelProgress;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return Scaffold(
+    return ListenableBuilder(
+      listenable: scoreManager,
+      builder: (context, _) {
+        final totalPoints = scoreManager.totalPoints;
+        final completedPuzzles = scoreManager.completedPuzzles;
+        final currentLevel = scoreManager.currentLevel;
+        final levelProgress = scoreManager.levelProgress;
+
+        return Scaffold(
       appBar: AppBar(title: const Text('Student Dashboard')),
       body: SafeArea(
         child: ListView(
@@ -188,6 +189,8 @@ class DashboardScreen extends StatelessWidget {
         ),
       ),
     );
+      },
+    );
   }
 }
 
@@ -245,6 +248,8 @@ class _MetricCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+      },
     );
   }
 }
