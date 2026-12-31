@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/age_group.dart';
 import '../core/app_constants.dart';
+import '../routes/app_routes.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/age_group_selector.dart';
 import '../widgets/common/section_header.dart';
@@ -114,6 +115,43 @@ class HomeScreen extends StatelessWidget {
                 onTap: () {
                   Navigator.pop(context);
                   onNavigate?.call(3);
+                },
+              ),
+              const Divider(height: 16),
+              _MenuTile(
+                icon: Icons.dashboard_rounded,
+                label: 'Student Dashboard',
+                color: AppTheme.primaryBlue,
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushNamed(context, AppRoutes.dashboard);
+                },
+              ),
+              _MenuTile(
+                icon: Icons.today_rounded,
+                label: 'Daily Puzzle',
+                color: AppTheme.sunnyYellow,
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushNamed(context, AppRoutes.daily);
+                },
+              ),
+              _MenuTile(
+                icon: Icons.emoji_events_rounded,
+                label: 'Class Tournaments',
+                color: AppTheme.coralOrange,
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushNamed(context, AppRoutes.tournament);
+                },
+              ),
+              _MenuTile(
+                icon: Icons.school_rounded,
+                label: 'Teacher Dashboard',
+                color: AppTheme.mintGreen,
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushNamed(context, AppRoutes.teacher);
                 },
               ),
             ],
