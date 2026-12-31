@@ -11,6 +11,7 @@ class AppRoutes {
   static const String patterns = '/patterns';
   static const String riddles = '/riddles';
   static const String maze = '/maze';
+  static const String daily = '/daily';
   static const String login = '/login';
   static const String register = '/register';
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'core/app_constants.dart';
 import 'routes/app_routes.dart';
+import 'screens/daily_puzzle_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/learn_screen.dart';
@@ -44,6 +45,7 @@ class _ThinkChampionAppState extends State<ThinkChampionApp> {
         AppRoutes.patterns: (_) => const PatternPuzzleScreen(),
         AppRoutes.riddles: (_) => const RiddlesScreen(),
         AppRoutes.maze: (_) => const MazeScreen(),
+        AppRoutes.daily: (_) => const DailyPuzzleScreen(),
         AppRoutes.login: (_) => const LoginScreen(),
         AppRoutes.register: (_) => const RegisterScreen(),
       },
