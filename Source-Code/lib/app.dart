@@ -9,6 +9,7 @@ import 'screens/login_screen.dart';
 import 'screens/play_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/register_screen.dart';
+import 'screens/sudoku_screen.dart';
 import 'theme/app_theme.dart';
 
 class ThinkChampionApp extends StatefulWidget {
@@ -36,6 +37,7 @@ class _ThinkChampionAppState extends State<ThinkChampionApp> {
       theme: AppTheme.light,
       routes: {
         AppRoutes.dashboard: (_) => const DashboardScreen(),
+        AppRoutes.sudoku: (_) => const SudokuScreen(),
         AppRoutes.login: (_) => const LoginScreen(),
         AppRoutes.register: (_) => const RegisterScreen(),
       },
