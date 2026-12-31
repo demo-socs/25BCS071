@@ -251,17 +251,20 @@ class DashboardScreen extends StatelessWidget {
             const SizedBox(height: 24),
 
             // Achievements
-            const SectionHeader(title: 'Achievements'),
+            const SectionHeader(title: 'Achievements & Badges'),
             const SizedBox(height: 12),
             Wrap(
               spacing: 10,
               runSpacing: 10,
-              children: const [
-                _AchievementChip(emoji: '🔥', label: '5-Day Streak'),
-                _AchievementChip(emoji: '🧠', label: 'Puzzle Pro'),
-                _AchievementChip(emoji: '⭐', label: 'Fast Learner'),
-                _AchievementChip(emoji: '🎯', label: 'Quiz Star'),
-              ],
+              children: scoreManager.badges
+                  .map(
+                    (badge) => _AchievementChip(
+                      emoji: badge.unlocked ? badge.emoji : '🔒',
+                      label: badge.title,
+                      unlocked: badge.unlocked,
+                    ),
+                  )
+                  .toList(),
             ),
             const SizedBox(height: 26),
 
@@ -361,18 +364,29 @@ class _MetricCard extends StatelessWidget {
 }
 
 class _AchievementChip extends StatelessWidget {
-  const _AchievementChip({required this.emoji, required this.label});
+  const _AchievementChip({
+    required this.emoji,
+    required this.label,
+    this.unlocked = true,
+  });
 
   final String emoji;
   final String label;
+  final bool unlocked;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: unlocked ? Colors.white : const Color(0xFFE2E8F0),
         borderRadius: BorderRadius.circular(18),
+        border: unlocked
+            ? Border.all(
+                color: AppTheme.sunnyYellow.withValues(alpha: 0.7),
+                width: 1.5,
+              )
+            : null,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -381,10 +395,10 @@ class _AchievementChip extends StatelessWidget {
           const SizedBox(width: 8),
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontWeight: FontWeight.w700,
               fontSize: 13,
-              color: AppTheme.textDark,
+              color: unlocked ? AppTheme.textDark : AppTheme.textMuted,
             ),
           ),
         ],

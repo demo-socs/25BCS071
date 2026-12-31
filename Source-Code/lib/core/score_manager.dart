@@ -15,6 +15,21 @@ class ProgressEntry {
   final DateTime completedAt;
 }
 
+/// Represents an achievement badge that unlocks based on progress.
+class BadgeInfo {
+  const BadgeInfo({
+    required this.emoji,
+    required this.title,
+    required this.requirement,
+    required this.unlocked,
+  });
+
+  final String emoji;
+  final String title;
+  final String requirement;
+  final bool unlocked;
+}
+
 /// Tracks student points, completed puzzles, difficulty counts, and progress history.
 class ScoreManager extends ChangeNotifier {
   int _totalPoints = 0;
@@ -24,6 +39,7 @@ class ScoreManager extends ChangeNotifier {
     'Medium': 0,
     'Hard': 0,
   };
+  final Map<String, int> _completedByGame = {};
   final List<ProgressEntry> _history = [];
 
   int get totalPoints => _totalPoints;
@@ -33,6 +49,40 @@ class ScoreManager extends ChangeNotifier {
   Map<String, int> get completedByDifficulty =>
       Map.unmodifiable(_completedByDifficulty);
   List<ProgressEntry> get history => List.unmodifiable(_history);
+
+  List<BadgeInfo> get badges {
+    final sudokuDone = _completedByGame['Sudoku'] ?? 0;
+    final mazeDone = _completedByGame['Maze Adventure'] ?? 0;
+    final logicDone = (_completedByGame['Pattern Puzzle'] ?? 0) +
+        (_completedByGame['Fun Riddle'] ?? 0);
+
+    return [
+      BadgeInfo(
+        emoji: '🧩',
+        title: 'Puzzle Starter',
+        requirement: 'Complete 1 puzzle',
+        unlocked: _completedPuzzles >= 1,
+      ),
+      BadgeInfo(
+        emoji: '🧠',
+        title: 'Logic Master',
+        requirement: 'Solve 3 patterns/riddles or earn 100 XP',
+        unlocked: logicDone >= 3 || _totalPoints >= 100,
+      ),
+      BadgeInfo(
+        emoji: '⭐',
+        title: 'Sudoku Star',
+        requirement: 'Complete 1 Sudoku',
+        unlocked: sudokuDone >= 1,
+      ),
+      BadgeInfo(
+        emoji: '🚀',
+        title: 'Maze Explorer',
+        requirement: 'Finish 1 Maze',
+        unlocked: mazeDone >= 1,
+      ),
+    ];
+  }
 
   void awardPoints(
     int points, {
@@ -45,6 +95,7 @@ class ScoreManager extends ChangeNotifier {
       _completedPuzzles += 1;
       _completedByDifficulty[difficulty] =
           (_completedByDifficulty[difficulty] ?? 0) + 1;
+      _completedByGame[game] = (_completedByGame[game] ?? 0) + 1;
       _history.insert(
         0,
         ProgressEntry(
