@@ -14,6 +14,7 @@ import 'screens/profile_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/riddles_screen.dart';
 import 'screens/sudoku_screen.dart';
+import 'screens/teacher_dashboard_screen.dart';
 import 'screens/tournament_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -48,6 +49,7 @@ class _ThinkChampionAppState extends State<ThinkChampionApp> {
         AppRoutes.maze: (_) => const MazeScreen(),
         AppRoutes.daily: (_) => const DailyPuzzleScreen(),
         AppRoutes.tournament: (_) => const TournamentScreen(),
+        AppRoutes.teacher: (_) => const TeacherDashboardScreen(),
         AppRoutes.login: (_) => const LoginScreen(),
         AppRoutes.register: (_) => const RegisterScreen(),
       },

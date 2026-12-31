@@ -13,6 +13,7 @@ class AppRoutes {
   static const String maze = '/maze';
   static const String daily = '/daily';
   static const String tournament = '/tournament';
+  static const String teacher = '/teacher';
   static const String login = '/login';
   static const String register = '/register';
 }
