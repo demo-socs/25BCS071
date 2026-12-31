@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'core/app_constants.dart';
 import 'routes/app_routes.dart';
+import 'screens/dashboard_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/learn_screen.dart';
 import 'screens/login_screen.dart';
@@ -34,6 +35,7 @@ class _ThinkChampionAppState extends State<ThinkChampionApp> {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       routes: {
+        AppRoutes.dashboard: (_) => const DashboardScreen(),
         AppRoutes.login: (_) => const LoginScreen(),
         AppRoutes.register: (_) => const RegisterScreen(),
       },
