@@ -336,7 +336,7 @@ class _PatternPuzzleScreenState extends State<PatternPuzzleScreen> {
                 Text(
                   isCorrect
                       ? 'Awesome! You found the pattern! 🎉'
-                      : 'Nice try! The right answer is ${q.options[q.correctIndex]}.',
+                      : 'Nice try! Tip: ${q.hint}',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 16,

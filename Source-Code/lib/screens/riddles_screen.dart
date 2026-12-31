@@ -229,7 +229,7 @@ class _RiddlesScreenState extends State<RiddlesScreen> {
                 Text(
                   isCorrect
                       ? 'Spot on! Great thinking! 🎉'
-                      : 'Nice try! The answer is "${r.options[r.correctIndex]}".',
+                      : 'Good try! Tip: ${r.hint}',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 16,

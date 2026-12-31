@@ -105,10 +105,58 @@ class _SudokuScreenState extends State<SudokuScreen> {
     if (_selectedRow == null || _selectedCol == null) return;
     if (_puzzle[_selectedRow!][_selectedCol!] != 0) return;
 
+    final r = _selectedRow!;
+    final c = _selectedCol!;
+
     setState(() {
-      _board[_selectedRow!][_selectedCol!] = value;
-      _checked = false;
+      _board[r][c] = value;
+      _checked = true;
     });
+
+    if (value == 0) return;
+
+    final isSolved = _board.every((row) => !row.contains(0)) &&
+        !_hasWrongCell();
+
+    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+    if (isSolved) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Amazing work! You solved the entire Sudoku! 🎉'),
+          backgroundColor: AppTheme.mintGreen,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    } else if (value == _solution[r][c]) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Great choice! That number fits perfectly! ⭐'),
+          backgroundColor: AppTheme.mintGreen,
+          duration: Duration(milliseconds: 1100),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    } else {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Not quite! Check if that number already appears in the same row, column, or box.',
+          ),
+          backgroundColor: AppTheme.coralOrange,
+          duration: Duration(milliseconds: 1800),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+  }
+
+  bool _hasWrongCell() {
+    for (var r = 0; r < _size; r++) {
+      for (var c = 0; c < _size; c++) {
+        if (_board[r][c] != _solution[r][c]) return true;
+      }
+    }
+    return false;
   }
 
   void _checkAnswer() {
